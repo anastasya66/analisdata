@@ -1,0 +1,135 @@
+/* ===========================================================
+   Sistem Analisa Data Perusahaan — Custom Styles
+   Pelengkap Tailwind CSS (utility-first). File ini hanya berisi
+   hal-hal yang sulit / tidak praktis dilakukan lewat utility class.
+   =========================================================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Scrollbar tipis bertema korporat */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #b0b8c8 transparent;
+}
+*::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: #b0b8c8;
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background-color: #8590a8;
+}
+
+/* Sortable table header */
+.th-sortable {
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+.th-sortable:hover {
+  color: #2748e5;
+}
+.th-sortable .sort-icon {
+  display: inline-block;
+  margin-left: 4px;
+  opacity: 0.35;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  font-size: 10px;
+}
+.th-sortable.sort-active .sort-icon {
+  opacity: 1;
+}
+.th-sortable.sort-desc .sort-icon {
+  transform: rotate(180deg);
+}
+
+/* Table row entrance */
+#tableBody tr {
+  animation: rowFadeIn 0.2s ease both;
+}
+@keyframes rowFadeIn {
+  from { opacity: 0; transform: translateY(2px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Dashboard card hover lift */
+.metric-card {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.metric-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -8px rgba(31, 44, 127, 0.18);
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  white-space: nowrap;
+}
+.badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+}
+
+.badge-sangat-baik { background: #d1fae5; color: #065f46; }
+.badge-sangat-baik .badge-dot { background: #10b981; }
+
+.badge-baik { background: #dbeafe; color: #1e40af; }
+.badge-baik .badge-dot { background: #3b82f6; }
+
+.badge-stabil { background: #fef3c7; color: #92400e; }
+.badge-stabil .badge-dot { background: #f59e0b; }
+
+.badge-menurun { background: #fee2e2; color: #991b1b; }
+.badge-menurun .badge-dot { background: #ef4444; }
+
+.badge-besar { background: #ede9fe; color: #5b21b6; }
+.badge-besar .badge-dot { background: #8b5cf6; }
+
+.badge-menengah { background: #e0f2fe; color: #075985; }
+.badge-menengah .badge-dot { background: #0ea5e9; }
+
+.badge-kecil { background: #f1f5f9; color: #475569; }
+.badge-kecil .badge-dot { background: #64748b; }
+
+/* Toast notification */
+.toast-item {
+  animation: toastIn 0.25s ease both;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 10px 30px -10px rgba(16, 19, 32, 0.35);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.toast-success { background: #101320; color: #d1fae5; border: 1px solid #10b98155; }
+.toast-error { background: #101320; color: #fecaca; border: 1px solid #ef444455; }
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  #tableBody tr, .toast-item, .metric-card { animation: none !important; transition: none !important; }
+}
