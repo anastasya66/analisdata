@@ -337,19 +337,39 @@
     const totalKantor = data.reduce((s, r) => s + r.jumlahKantor, 0);
     const rataAsetDes = totalPerusahaan ? totalDes / totalPerusahaan : 0;
 
+    const ICONS = {
+      building: '<svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="1"/><path d="M9 22v-4h6v4M9 6h.01M9 10h.01M9 14h.01M15 6h.01M15 10h.01M15 14h.01"/></svg>',
+      trendUp: '<svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>',
+      coins: '<svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18M7 6h1v4M16.71 13.88.01.01"/><path d="M7 6h1v4"/></svg>',
+      grid: '<svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>',
+      scale: '<svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 21h10M5 7l3-4 3 4M13 7l3-4 3 4M2 7h6M16 7h6M5 7a3 3 0 0 0 6 0M16 7a3 3 0 0 0 6 0"/></svg>'
+    };
+
     const cards = [
-      { label: 'Total Perusahaan', value: fmtNumber(totalPerusahaan), accent: 'brand' },
-      { label: 'Total Aset Okt', value: fmtNumber(totalOkt), accent: 'slate' },
-      { label: 'Total Aset Nov', value: fmtNumber(totalNov), accent: 'slate' },
-      { label: 'Total Aset Des', value: fmtNumber(totalDes), accent: 'brand' },
-      { label: 'Total Jumlah Kantor', value: fmtNumber(totalKantor), accent: 'slate' },
-      { label: 'Rata-rata Aset (Des)', value: fmtNumber(Math.round(rataAsetDes)), accent: 'brand' }
+      { label: 'Total Perusahaan', value: fmtNumber(totalPerusahaan), icon: 'building', accent: 'brand' },
+      { label: 'Total Aset Okt', value: fmtNumber(totalOkt), icon: 'coins', accent: 'slate' },
+      { label: 'Total Aset Nov', value: fmtNumber(totalNov), icon: 'coins', accent: 'slate' },
+      { label: 'Total Aset Des', value: fmtNumber(totalDes), icon: 'trendUp', accent: 'signal' },
+      { label: 'Total Jumlah Kantor', value: fmtNumber(totalKantor), icon: 'grid', accent: 'slate' },
+      { label: 'Rata-rata Aset (Des)', value: fmtNumber(Math.round(rataAsetDes)), icon: 'scale', accent: 'brand' }
     ];
 
+    const iconBg = {
+      brand: 'bg-brand-50 text-brand-600',
+      signal: 'bg-signal-500/10 text-signal-600',
+      slate: 'bg-ink-100 text-ink-500'
+    };
+    const valueColor = {
+      brand: 'text-brand-700',
+      signal: 'text-signal-600',
+      slate: 'text-ink-900'
+    };
+
     el.dashboardCards.innerHTML = cards.map((c) => `
-      <div class="metric-card rounded-xl bg-white border border-ink-200 p-4">
-        <p class="text-[11px] font-mono uppercase tracking-wide text-ink-400 mb-1.5">${c.label}</p>
-        <p class="text-xl sm:text-2xl font-bold font-mono ${c.accent === 'brand' ? 'text-brand-600' : 'text-ink-800'}">${c.value}</p>
+      <div class="metric-card">
+        <div class="metric-icon ${iconBg[c.accent]}">${ICONS[c.icon]}</div>
+        <p class="metric-label">${c.label}</p>
+        <p class="metric-value ${valueColor[c.accent]}">${c.value}</p>
       </div>
     `).join('');
   }

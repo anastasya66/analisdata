@@ -9,7 +9,7 @@
 <!-- Google Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lexend:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
 <!-- Tailwind CSS via CDN -->
 <script src="https://cdn.tailwindcss.com"></script>
@@ -31,6 +31,12 @@
             900: '#1f2c7f',
             950: '#151b4d'
           },
+          signal: {
+            300: '#67e8dd',
+            400: '#2dd4c8',
+            500: '#0dbfb0',
+            600: '#0a9c90'
+          },
           ink: {
             50: '#f6f7f9',
             100: '#eceef2',
@@ -47,6 +53,7 @@
         },
         fontFamily: {
           sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          display: ['Lexend', 'Inter', 'ui-sans-serif', 'sans-serif'],
           mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
         }
       }
@@ -64,76 +71,85 @@
 <link rel="stylesheet" href="./style.css" />
 </head>
 
-<body class="bg-ink-50 text-ink-900 font-sans antialiased min-h-screen">
+<body class="bg-ink-50 text-ink-900 font-sans antialiased min-h-screen grid-paper">
 
 <!-- ============ TOP BAR ============ -->
-<header class="sticky top-0 z-40 bg-ink-950 text-white border-b border-ink-800/60">
+<header class="app-header sticky top-0 z-40 text-white">
   <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-16 gap-4">
       <div class="flex items-center gap-3 min-w-0">
-        <div class="shrink-0 w-9 h-9 rounded-lg bg-brand-500 flex items-center justify-center font-mono font-bold text-sm">
+        <div class="shrink-0 w-9 h-9 rounded-lg bg-gradient-to-br from-brand-500 to-signal-500 flex items-center justify-center font-mono font-bold text-sm shadow-lg shadow-brand-900/40">
           SD
         </div>
         <div class="min-w-0">
-          <p class="text-sm font-semibold tracking-tight truncate">Sistem Analisa Data Perusahaan</p>
-          <p class="text-[11px] text-ink-400 font-mono tracking-wide uppercase hidden sm:block">Corporate Asset Intelligence</p>
+          <p class="text-sm font-display font-semibold tracking-tight truncate">Sistem Analisa Data Perusahaan</p>
+          <p class="text-[10.5px] text-ink-400 font-mono tracking-[0.15em] uppercase hidden sm:block">Corporate Asset Intelligence</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2 shrink-0">
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <span class="live-chip hidden md:inline-flex">
+          <span class="live-dot"></span>
+          100% Client-side
+        </span>
+
         <input id="fileInput" type="file" accept=".csv,.xlsx" class="hidden" />
-        <button id="btnImport"
-          class="inline-flex items-center gap-2 rounded-md bg-brand-600 hover:bg-brand-500 active:bg-brand-700 transition-colors px-3 sm:px-4 h-9 text-sm font-medium">
+        <button id="btnImport" class="btn btn-primary">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 12v9"/><path d="m8 17 4 4 4-4"/></svg>
           <span class="hidden sm:inline">Import</span>
         </button>
 
         <div class="relative" id="exportWrap">
-          <button id="btnExport" disabled
-            class="inline-flex items-center gap-2 rounded-md bg-ink-800 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-ink-700 transition-colors px-3 sm:px-4 h-9 text-sm font-medium">
+          <button id="btnExport" disabled class="btn btn-secondary">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 12v9"/><path d="m16 16-4-4-4 4"/></svg>
             <span class="hidden sm:inline">Export</span>
           </button>
-          <div id="exportMenu" class="hidden absolute right-0 mt-2 w-40 rounded-md bg-ink-900 border border-ink-700 shadow-xl overflow-hidden text-sm">
-            <button data-export="csv" class="w-full text-left px-3 py-2 hover:bg-ink-800 transition-colors">Unduh sebagai CSV</button>
-            <button data-export="xlsx" class="w-full text-left px-3 py-2 hover:bg-ink-800 transition-colors">Unduh sebagai Excel</button>
+          <div id="exportMenu" class="hidden absolute right-0 mt-2 w-44 rounded-lg bg-ink-900 border border-ink-700/80 shadow-2xl shadow-black/40 overflow-hidden text-sm">
+            <button data-export="csv" class="w-full text-left px-3.5 py-2.5 hover:bg-ink-800 transition-colors flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-signal-400"></span>Unduh sebagai CSV
+            </button>
+            <button data-export="xlsx" class="w-full text-left px-3.5 py-2.5 hover:bg-ink-800 transition-colors flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-400"></span>Unduh sebagai Excel
+            </button>
           </div>
         </div>
       </div>
     </div>
   </div>
+  <div class="signal-line"></div>
 </header>
 
 <!-- Toast -->
 <div id="toast" class="fixed z-50 top-4 right-4 max-w-sm hidden"></div>
 
-<main class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+<main class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
 
   <!-- ============ EMPTY STATE (global) ============ -->
-  <section id="emptyState" class="rounded-xl border-2 border-dashed border-ink-300 bg-white/60">
+  <section id="emptyState" class="empty-state">
     <div class="flex flex-col items-center justify-center text-center py-20 px-6">
-      <div class="w-16 h-16 rounded-full bg-brand-50 flex items-center justify-center mb-4">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-brand-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+      <div class="empty-icon-ring mb-5">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-brand-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
       </div>
-      <h2 class="text-lg font-semibold text-ink-800">Belum ada data</h2>
-      <p class="text-sm text-ink-500 mt-1 max-w-sm">Silakan import file CSV atau Excel terlebih dahulu untuk mulai menganalisa data perusahaan.</p>
-      <button id="btnImportEmpty" class="mt-5 inline-flex items-center gap-2 rounded-md bg-brand-600 hover:bg-brand-500 transition-colors px-4 h-10 text-sm font-medium text-white">
+      <h2 class="text-lg font-display font-semibold text-ink-800">Belum ada data</h2>
+      <p class="text-sm text-ink-500 mt-1.5 max-w-sm">Silakan import file CSV atau Excel terlebih dahulu untuk mulai menganalisa data perusahaan.</p>
+      <button id="btnImportEmpty" class="btn btn-primary mt-6 h-10 px-5">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
         Import Data Sekarang
       </button>
-      <p class="text-[11px] text-ink-400 mt-4 font-mono">Kolom wajib: No · Perusahaan · Wilayah · Aset Bulan 10 2025 · Aset Bulan 11 2025 · Aset Bulan 12 2025 · Jumlah Kantor</p>
+      <p class="text-[11px] text-ink-400 mt-5 font-mono leading-relaxed max-w-md">Kolom wajib &middot; No · Perusahaan · Wilayah · Aset Bulan 10 2025 · Aset Bulan 11 2025 · Aset Bulan 12 2025 · Jumlah Kantor</p>
     </div>
   </section>
 
   <!-- ============ LOADING STATE ============ -->
   <section id="loadingState" class="hidden">
-    <div class="rounded-xl border border-ink-200 bg-white py-16 flex flex-col items-center justify-center gap-3">
-      <div class="w-10 h-10 rounded-full border-4 border-brand-100 border-t-brand-600 animate-spin"></div>
-      <p class="text-sm text-ink-500">Memproses berkas, mohon tunggu…</p>
+    <div class="app-card py-16 flex flex-col items-center justify-center gap-4">
+      <div class="loader-ring"></div>
+      <p class="text-sm text-ink-500 font-mono tracking-wide">Memproses berkas, mohon tunggu…</p>
     </div>
   </section>
 
   <!-- ============ MAIN CONTENT (hidden until data exists) ============ -->
-  <div id="appContent" class="hidden space-y-6">
+  <div id="appContent" class="hidden space-y-5">
 
     <!-- Dashboard cards -->
     <section id="dashboardCards" class="grid grid-cols-2 lg:grid-cols-6 gap-3 sm:gap-4">
@@ -141,14 +157,16 @@
     </section>
 
     <!-- Insight narrative -->
-    <section class="rounded-xl bg-brand-950 bg-gradient-to-br from-brand-900 to-ink-950 text-white p-5 sm:p-6 relative overflow-hidden">
-      <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-brand-500/10"></div>
-      <div class="flex items-start gap-3 relative">
-        <div class="shrink-0 w-8 h-8 rounded-md bg-brand-500/20 flex items-center justify-center mt-0.5">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-brand-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.663 17h4.673M12 3v1m6.364 1.636-.707.707M21 12h-1M4 12H3m3.343-5.657-.707-.707m2.828 9.9a4 4 0 1 1 5.072 0c-.547.548-1.021 1.257-1.223 2.05-.078.307-.14.632-.193.914m-2.238-2.964c-.549-.548-1.023-1.257-1.225-2.05"/></svg>
+    <section class="insight-panel">
+      <div class="insight-glow"></div>
+      <div class="flex items-start gap-3.5 relative">
+        <div class="shrink-0 w-9 h-9 rounded-lg bg-white/10 backdrop-blur flex items-center justify-center mt-0.5 ring-1 ring-white/10">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4.5 h-4.5 text-signal-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.663 17h4.673M12 3v1m6.364 1.636-.707.707M21 12h-1M4 12H3m3.343-5.657-.707-.707m2.828 9.9a4 4 0 1 1 5.072 0c-.547.548-1.021 1.257-1.223 2.05-.078.307-.14.632-.193.914m-2.238-2.964c-.549-.548-1.023-1.257-1.225-2.05"/></svg>
         </div>
         <div class="min-w-0">
-          <p class="text-[11px] font-mono uppercase tracking-widest text-brand-300 mb-1">Insight Otomatis</p>
+          <p class="text-[10.5px] font-mono uppercase tracking-[0.2em] text-signal-300 mb-1.5 flex items-center gap-1.5">
+            <span class="live-dot"></span>Insight Otomatis
+          </p>
           <p id="insightText" class="text-sm sm:text-[15px] leading-relaxed text-ink-100"></p>
         </div>
       </div>
@@ -156,40 +174,44 @@
 
     <!-- Charts row 1 -->
     <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-      <div class="lg:col-span-2 rounded-xl bg-white border border-ink-200 p-4 sm:p-5">
-        <h3 class="text-sm font-semibold text-ink-700 mb-3">Tren Total Aset (Okt – Des 2025)</h3>
-        <div class="h-64"><canvas id="chartTrend"></canvas></div>
+      <div class="lg:col-span-2 chart-card">
+        <p class="chart-eyebrow">Time Series</p>
+        <h3 class="chart-title">Tren Total Aset (Okt – Des 2025)</h3>
+        <div class="h-64 mt-3"><canvas id="chartTrend"></canvas></div>
       </div>
-      <div class="rounded-xl bg-white border border-ink-200 p-4 sm:p-5">
-        <h3 class="text-sm font-semibold text-ink-700 mb-3">Distribusi Wilayah</h3>
-        <div class="h-64"><canvas id="chartRegion"></canvas></div>
+      <div class="chart-card">
+        <p class="chart-eyebrow">Sebaran</p>
+        <h3 class="chart-title">Distribusi Wilayah</h3>
+        <div class="h-64 mt-3"><canvas id="chartRegion"></canvas></div>
       </div>
     </section>
 
     <!-- Charts row 2 -->
     <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-      <div class="lg:col-span-2 rounded-xl bg-white border border-ink-200 p-4 sm:p-5">
-        <h3 class="text-sm font-semibold text-ink-700 mb-3">10 Aset Terbesar (Desember 2025)</h3>
-        <div class="h-64"><canvas id="chartTopAsset"></canvas></div>
+      <div class="lg:col-span-2 chart-card">
+        <p class="chart-eyebrow">Peringkat</p>
+        <h3 class="chart-title">10 Aset Terbesar (Desember 2025)</h3>
+        <div class="h-64 mt-3"><canvas id="chartTopAsset"></canvas></div>
       </div>
-      <div class="rounded-xl bg-white border border-ink-200 p-4 sm:p-5">
-        <h3 class="text-sm font-semibold text-ink-700 mb-3">Distribusi Kategori Kantor</h3>
-        <div class="h-64"><canvas id="chartOfficeCategory"></canvas></div>
+      <div class="chart-card">
+        <p class="chart-eyebrow">Segmentasi</p>
+        <h3 class="chart-title">Distribusi Kategori Kantor</h3>
+        <div class="h-64 mt-3"><canvas id="chartOfficeCategory"></canvas></div>
       </div>
     </section>
 
     <!-- Top rankings -->
     <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-      <div class="rounded-xl bg-white border border-ink-200 p-4 sm:p-5">
-        <h3 class="text-sm font-semibold text-ink-700 mb-3 flex items-center gap-2">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+      <div class="app-card p-4 sm:p-5">
+        <h3 class="text-sm font-display font-semibold text-ink-700 mb-3.5 flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_0_3px_rgba(16,185,129,0.15)]"></span>
           Top 5 Aset Terbesar (Desember)
         </h3>
         <ol id="topBiggest" class="divide-y divide-ink-100"></ol>
       </div>
-      <div class="rounded-xl bg-white border border-ink-200 p-4 sm:p-5">
-        <h3 class="text-sm font-semibold text-ink-700 mb-3 flex items-center gap-2">
-          <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+      <div class="app-card p-4 sm:p-5">
+        <h3 class="text-sm font-display font-semibold text-ink-700 mb-3.5 flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-rose-500 shadow-[0_0_0_3px_rgba(244,63,94,0.15)]"></span>
           Top 5 Aset Terkecil (Desember)
         </h3>
         <ol id="topSmallest" class="divide-y divide-ink-100"></ol>
@@ -197,16 +219,15 @@
     </section>
 
     <!-- Data table -->
-    <section class="rounded-xl bg-white border border-ink-200 overflow-hidden">
+    <section class="app-card overflow-hidden">
       <div class="p-4 sm:p-5 border-b border-ink-100 flex flex-col sm:flex-row sm:items-center gap-3 sm:justify-between">
-        <h3 class="text-sm font-semibold text-ink-700">Tabel Data Perusahaan</h3>
+        <h3 class="text-sm font-display font-semibold text-ink-700">Tabel Data Perusahaan</h3>
         <div class="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
           <div class="relative">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 absolute left-2.5 top-1/2 -translate-y-1/2 text-ink-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <input id="searchInput" type="text" placeholder="Cari nama perusahaan…"
-              class="pl-8 pr-3 h-9 w-full sm:w-56 rounded-md border border-ink-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400 focus:border-transparent" />
+            <input id="searchInput" type="text" placeholder="Cari nama perusahaan…" class="input-field pl-8 pr-3 w-full sm:w-56" />
           </div>
-          <select id="filterWilayah" class="h-9 rounded-md border border-ink-200 text-sm px-2 focus:outline-none focus:ring-2 focus:ring-brand-400">
+          <select id="filterWilayah" class="input-field px-2">
             <option value="">Semua Wilayah</option>
           </select>
         </div>
@@ -214,7 +235,7 @@
 
       <div class="overflow-x-auto">
         <table class="min-w-full text-sm">
-          <thead class="bg-ink-50 text-ink-500 text-xs uppercase tracking-wide select-none">
+          <thead class="table-head text-xs uppercase tracking-wide select-none">
             <tr id="tableHeadRow"></tr>
           </thead>
           <tbody id="tableBody" class="divide-y divide-ink-100 font-mono text-[13px] text-ink-700"></tbody>
@@ -226,9 +247,9 @@
       <div class="flex flex-col sm:flex-row items-center justify-between gap-3 p-4 border-t border-ink-100">
         <p id="paginationInfo" class="text-xs text-ink-500 font-mono"></p>
         <div class="flex items-center gap-2">
-          <button id="btnPrevPage" class="h-8 px-3 rounded-md border border-ink-200 text-sm disabled:opacity-40 disabled:cursor-not-allowed hover:bg-ink-50 transition-colors">Prev</button>
-          <span id="pageIndicator" class="text-sm font-mono text-ink-600 px-1"></span>
-          <button id="btnNextPage" class="h-8 px-3 rounded-md border border-ink-200 text-sm disabled:opacity-40 disabled:cursor-not-allowed hover:bg-ink-50 transition-colors">Next</button>
+          <button id="btnPrevPage" class="btn-page">Prev</button>
+          <span id="pageIndicator" class="text-sm font-mono text-ink-600 px-1.5"></span>
+          <button id="btnNextPage" class="btn-page">Next</button>
         </div>
       </div>
     </section>
@@ -236,7 +257,7 @@
   </div>
 </main>
 
-<footer class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center text-xs text-ink-400">
+<footer class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-9 text-center text-xs text-ink-400">
   Sistem Analisa Data Perusahaan &mdash; seluruh pemrosesan data berjalan di perangkat Anda, tidak dikirim ke server manapun.
 </footer>
 
